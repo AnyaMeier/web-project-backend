@@ -56,10 +56,10 @@ public class TicketService {
         }
     }
         
-    public void deleteTicket(Long ticketId) {
-        if (!ticketRepository.existsById(ticketId)) {
+    public void deleteTicket(Long id) {
+        if (!ticketRepository.existsById(id)) {
             throw new IllegalStateException("ticket does not exist");
         }
-        ticketRepository.deleteById(ticketId);
+        ticketRepository.deleteById(id);
     }
 }
