@@ -29,13 +29,21 @@ public class TicketService {
         return new TicketDto(ticket.getDeparture(), ticket.getDestination());
     }
 
+    public List<TicketDto> findAllTickets() {
+        List<Ticket> tickets = ticketRepository.findAll();
+        List<TicketDto> ticketDTOs = new ArrayList<>();
+        for (Ticket ticket : tickets) {
+            ticketDTOs.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
+        }
+        return ticketDTOs;
+    }
     public List<TicketDto> findTicketsByDeparture(String departure) {
         List<Ticket> tickets = ticketRepository.findTicketByDeparture(departure);
-        List<TicketDto> ticketDtos = new ArrayList<>();
+        List<TicketDto> ticketDTOs = new ArrayList<>();
         for (Ticket ticket : tickets) {
-            ticketDtos.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
+            ticketDTOs.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
         }
-        return ticketDtos;
+        return ticketDTOs;
     }
 
     public List<TicketDto> findTicketsByDestination(String destination) {
@@ -55,11 +63,12 @@ public class TicketService {
             ticketRepository.save(entity.get());
         }
     }
-        
+
     public void deleteTicket(Long id) {
         if (!ticketRepository.existsById(id)) {
             throw new IllegalStateException("ticket does not exist");
         }
         ticketRepository.deleteById(id);
     }
+
 }
