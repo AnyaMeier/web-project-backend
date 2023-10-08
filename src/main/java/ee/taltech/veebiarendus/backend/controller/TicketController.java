@@ -40,8 +40,8 @@ public class TicketController {
         ticketService.updateTicketInfo(id, ticket);
     }
 
-    @DeleteMapping(path = "{ticketId}")
-    public void deleteTicket(@PathVariable("ticketId") Long ticketId) {
-        ticketService.deleteTicket(ticketId);
+    @DeleteMapping("ticket/{id}")
+    public void deleteTicket(@PathVariable Long id) {
+        ticketService.deleteTicket(id);
     }
 }
