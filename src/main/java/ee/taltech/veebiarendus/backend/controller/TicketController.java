@@ -1,7 +1,12 @@
 package ee.taltech.veebiarendus.backend.controller;
 
 import ee.taltech.veebiarendus.backend.service.TicketService;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -32,5 +37,10 @@ public class TicketController {
     @GetMapping("ticket/destination/{destination}")
     public List<TicketDto> findTicketsByDestination(@PathVariable String destination) {
         return ticketService.findTicketsByDestination(destination);
+    }
+
+    @DeleteMapping(path = "{ticketId}")
+    public void deleteTicket(@PathVariable("ticketId") Long ticketId) {
+        ticketService.deleteTicket(ticketId);
     }
 }
