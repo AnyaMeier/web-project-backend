@@ -1,9 +1,7 @@
 package ee.taltech.veebiarendus.backend.controller;
 
 import ee.taltech.veebiarendus.backend.service.TicketService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class TicketController {
@@ -17,5 +15,10 @@ public class TicketController {
     @PostMapping("/ticket")
     public void addTicket(@RequestBody TicketDto ticket) {
         ticketService.addTicket(ticket);
+    }
+
+    @GetMapping("/ticket/{id}")
+    public TicketDto findTicketByID(@PathVariable Long id) {
+        return ticketService.findTicketByID(id);
     }
 }

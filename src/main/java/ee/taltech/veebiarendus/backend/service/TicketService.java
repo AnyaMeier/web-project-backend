@@ -19,4 +19,9 @@ public class TicketService {
         entity.setDestination(ticket.destination());
         ticketRepository.save(entity);
     }
+
+    public TicketDto findTicketByID(Long id) {
+        Ticket ticket =ticketRepository.getReferenceById(id);
+        return new TicketDto(ticket.getDeparture(), ticket.getDestination());
+    }
 }
