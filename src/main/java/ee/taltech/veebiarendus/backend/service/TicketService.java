@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TicketService {
@@ -46,6 +47,14 @@ public class TicketService {
         return ticketDtoList;
     }
 
+    public void updateTicketInfo(Long id, TicketDto ticket) {
+        Optional<Ticket> entity = ticketRepository.findById(id);
+        if (entity.isPresent()) {
+            entity.get().setDeparture(ticket.departure());
+            entity.get().setDestination(ticket.destination());
+            ticketRepository.save(entity.get());
+        }
+        
     public void deleteTicket(Long ticketId) {
         if (!ticketRepository.existsById(ticketId)) {
             throw new IllegalStateException("ticket does not exist");

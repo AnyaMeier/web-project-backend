@@ -39,6 +39,12 @@ public class TicketController {
         return ticketService.findTicketsByDestination(destination);
     }
 
+
+    @PutMapping("ticket/{id}")
+    public void updateTicketInfo(@PathVariable Long id, @RequestBody TicketDto ticket) {
+        ticketService.updateTicketInfo(id, ticket);
+    }
+
     @DeleteMapping(path = "{ticketId}")
     public void deleteTicket(@PathVariable("ticketId") Long ticketId) {
         ticketService.deleteTicket(ticketId);
