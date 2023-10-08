@@ -33,4 +33,9 @@ public class TicketController {
     public List<TicketDto> findTicketsByDestination(@PathVariable String destination) {
         return ticketService.findTicketsByDestination(destination);
     }
+
+    @PutMapping("ticket/{id}")
+    public void updateTicketInfo(@PathVariable Long id, @RequestBody TicketDto ticket) {
+        ticketService.updateTicketInfo(id, ticket);
+    }
 }
