@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class TicketService {
@@ -31,28 +32,16 @@ public class TicketService {
 
     public List<TicketDto> findAllTickets() {
         List<Ticket> tickets = ticketRepository.findAll();
-        List<TicketDto> ticketDTOs = new ArrayList<>();
-        for (Ticket ticket : tickets) {
-            ticketDTOs.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
-        }
-        return ticketDTOs;
+        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
     }
     public List<TicketDto> findTicketsByDeparture(String departure) {
         List<Ticket> tickets = ticketRepository.findTicketByDeparture(departure);
-        List<TicketDto> ticketDTOs = new ArrayList<>();
-        for (Ticket ticket : tickets) {
-            ticketDTOs.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
-        }
-        return ticketDTOs;
+        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
     }
 
     public List<TicketDto> findTicketsByDestination(String destination) {
         List<Ticket> tickets = ticketRepository.findTicketByDestination(destination);
-        List<TicketDto> ticketDtoList = new ArrayList<>();
-        for (Ticket t : tickets) {
-            ticketDtoList.add(new TicketDto(t.getDeparture(), t.getDestination()));
-        }
-        return ticketDtoList;
+        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
     }
 
     public void updateTicketInfo(Long id, TicketDto ticket) {
