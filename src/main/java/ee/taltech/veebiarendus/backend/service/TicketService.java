@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TicketService {
@@ -47,9 +48,11 @@ public class TicketService {
     }
 
     public void updateTicketInfo(Long id, TicketDto ticket) {
-        Ticket entity = ticketRepository.getReferenceById(id);
-        entity.setDeparture(ticket.departure());
-        entity.setDestination(ticket.destination());
-        ticketRepository.save(entity);
+        Optional<Ticket> entity = ticketRepository.findById(id);
+        if (entity.isPresent()) {
+            entity.get().setDeparture(ticket.departure());
+            entity.get().setDestination(ticket.destination());
+            ticketRepository.save(entity.get());
+        }
     }
 }
