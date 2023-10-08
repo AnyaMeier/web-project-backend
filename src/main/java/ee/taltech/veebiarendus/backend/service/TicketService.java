@@ -54,6 +54,7 @@ public class TicketService {
             entity.get().setDestination(ticket.destination());
             ticketRepository.save(entity.get());
         }
+    }
         
     public void deleteTicket(Long ticketId) {
         if (!ticketRepository.existsById(ticketId)) {
