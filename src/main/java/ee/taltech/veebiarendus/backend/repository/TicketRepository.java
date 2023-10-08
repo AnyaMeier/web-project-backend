@@ -11,4 +11,7 @@ public interface TicketRepository  extends JpaRepository<Ticket, Long> {
 
     @Query("SELECT t FROM Ticket t WHERE t.departure = ?1")
     List<Ticket> findTicketByDeparture(String departure);
+
+    @Query("SELECT t FROM Ticket t WHERE t.destination = ?1")
+    List<Ticket> findTicketByDestination(String destination);
 }

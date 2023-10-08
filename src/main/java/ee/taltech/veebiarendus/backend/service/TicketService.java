@@ -6,6 +6,7 @@ import ee.taltech.veebiarendus.backend.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -35,5 +36,14 @@ public class TicketService {
             ticketDtos.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
         }
         return ticketDtos;
+    }
+
+    public List<TicketDto> findTicketsByDestination(String destination) {
+        List<Ticket> tickets = ticketRepository.findTicketByDestination(destination);
+        List<TicketDto> ticketDtoList = new ArrayList<>();
+        for (Ticket t : tickets) {
+            ticketDtoList.add(new TicketDto(t.getDeparture(), t.getDestination()));
+        }
+        return ticketDtoList;
     }
 }

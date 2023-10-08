@@ -28,4 +28,9 @@ public class TicketController {
     public List<TicketDto> findTicketsByDeparture(@PathVariable String departure) {
         return ticketService.findTicketsByDeparture(departure);
     }
+
+    @GetMapping("ticket/destination/{destination}")
+    public List<TicketDto> findTicketsByDestination(@PathVariable String destination) {
+        return ticketService.findTicketsByDestination(destination);
+    }
 }
