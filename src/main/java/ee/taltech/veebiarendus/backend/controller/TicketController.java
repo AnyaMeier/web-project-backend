@@ -3,6 +3,8 @@ package ee.taltech.veebiarendus.backend.controller;
 import ee.taltech.veebiarendus.backend.service.TicketService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class TicketController {
     public TicketService ticketService;
@@ -20,5 +22,10 @@ public class TicketController {
     @GetMapping("/ticket/{id}")
     public TicketDto findTicketByID(@PathVariable Long id) {
         return ticketService.findTicketByID(id);
+    }
+
+    @GetMapping("/ticket/departure/{departure}")
+    public List<TicketDto> findTicketsByDeparture(@PathVariable String departure) {
+        return ticketService.findTicketsByDeparture(departure);
     }
 }
