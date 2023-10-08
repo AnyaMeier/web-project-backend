@@ -5,6 +5,9 @@ import ee.taltech.veebiarendus.backend.entity.Ticket;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class TicketService {
     private TicketRepository ticketRepository;
@@ -21,7 +24,16 @@ public class TicketService {
     }
 
     public TicketDto findTicketByID(Long id) {
-        Ticket ticket =ticketRepository.getReferenceById(id);
+        Ticket ticket = ticketRepository.getReferenceById(id);
         return new TicketDto(ticket.getDeparture(), ticket.getDestination());
+    }
+
+    public List<TicketDto> findTicketsByDeparture(String departure) {
+        List<Ticket> tickets = ticketRepository.findTicketByDeparture(departure);
+        List<TicketDto> ticketDtos = new ArrayList<>();
+        for (Ticket ticket : tickets) {
+            ticketDtos.add(new TicketDto(ticket.getDeparture(), ticket.getDestination()));
+        }
+        return ticketDtos;
     }
 }
