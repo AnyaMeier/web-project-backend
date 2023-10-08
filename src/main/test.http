@@ -1,7 +1,5 @@
-POST http://localhost:8080/ticket
+GET http://localhost:8080/ticket
 Content-Type: application/json
 
 {
-  "departure": "test",
-  "destination": "test"
 }
