@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@RequestMapping("api/ticket")
 @RestController
 public class TicketController {
     public TicketService ticketService;
@@ -14,38 +15,38 @@ public class TicketController {
     }
 
 
-    @PostMapping("/ticket")
+    @PostMapping
     public void addTicket(@RequestBody TicketDto ticket) {
         ticketService.addTicket(ticket);
     }
 
-    @GetMapping("/ticket/{id}")
+    @GetMapping("{id}")
     public TicketDto findTicketByID(@PathVariable Long id) {
         return ticketService.findTicketByID(id);
     }
 
-    @GetMapping("/ticket")
+    @GetMapping
     public List<TicketDto> findAllTickets() {
         return ticketService.findAllTickets();
     }
 
-    @GetMapping("/ticket/departure/{departure}")
+    @GetMapping("departure/{departure}")
     public List<TicketDto> findTicketsByDeparture(@PathVariable String departure) {
         return ticketService.findTicketsByDeparture(departure);
     }
 
-    @GetMapping("ticket/destination/{destination}")
+    @GetMapping("destination/{destination}")
     public List<TicketDto> findTicketsByDestination(@PathVariable String destination) {
         return ticketService.findTicketsByDestination(destination);
     }
 
 
-    @PutMapping("ticket/{id}")
+    @PutMapping("{id}")
     public void updateTicketInfo(@PathVariable Long id, @RequestBody TicketDto ticket) {
         ticketService.updateTicketInfo(id, ticket);
     }
 
-    @DeleteMapping("ticket/{id}")
+    @DeleteMapping("{id}")
     public void deleteTicket(@PathVariable Long id) {
         ticketService.deleteTicket(id);
     }
