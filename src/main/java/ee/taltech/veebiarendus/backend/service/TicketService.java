@@ -5,10 +5,8 @@ import ee.taltech.veebiarendus.backend.entity.Ticket;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class TicketService {
