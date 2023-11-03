@@ -1,6 +1,7 @@
 package ee.taltech.veebiarendus.backend.service;
 
 import ee.taltech.veebiarendus.backend.controller.TicketDto;
+import ee.taltech.veebiarendus.backend.controller.TicketMapper;
 import ee.taltech.veebiarendus.backend.entity.Ticket;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
 import org.springframework.stereotype.Service;
@@ -10,43 +11,41 @@ import java.util.Optional;
 
 @Service
 public class TicketService {
-    private TicketRepository ticketRepository;
+    private final TicketRepository ticketRepository;
 
     public TicketService(TicketRepository ticketRepository) {
         this.ticketRepository = ticketRepository;
     }
 
     public void addTicket(TicketDto ticket) {
-        Ticket entity = new Ticket();
-        entity.setDeparture(ticket.departure());
-        entity.setDestination(ticket.destination());
+        Ticket entity = TicketMapper.INSTANCE.dtoToTicketEntity(ticket);
         ticketRepository.save(entity);
     }
 
     public TicketDto findTicketByID(Long id) {
         Ticket ticket = ticketRepository.getReferenceById(id);
-        return new TicketDto(ticket.getDeparture(), ticket.getDestination());
+        return TicketMapper.INSTANCE.entityToTicketDto(ticket);
     }
 
     public List<TicketDto> findAllTickets() {
         List<Ticket> tickets = ticketRepository.findAll();
-        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
+        return tickets.stream().map(TicketMapper.INSTANCE::entityToTicketDto).toList();
     }
     public List<TicketDto> findTicketsByDeparture(String departure) {
         List<Ticket> tickets = ticketRepository.findTicketByDeparture(departure);
-        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
+        return tickets.stream().map(TicketMapper.INSTANCE::entityToTicketDto).toList();
     }
 
     public List<TicketDto> findTicketsByDestination(String destination) {
         List<Ticket> tickets = ticketRepository.findTicketByDestination(destination);
-        return tickets.stream().map(t -> new TicketDto(t.getDeparture(), t.getDestination())).toList();
+        return tickets.stream().map(TicketMapper.INSTANCE::entityToTicketDto).toList();
     }
 
     public void updateTicketInfo(Long id, TicketDto ticket) {
         Optional<Ticket> entity = ticketRepository.findById(id);
         if (entity.isPresent()) {
-            entity.get().setDeparture(ticket.departure());
-            entity.get().setDestination(ticket.destination());
+            entity.get().setDeparture(ticket.getDeparture());
+            entity.get().setDestination(ticket.getDestination());
             ticketRepository.save(entity.get());
         }
     }

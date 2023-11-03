@@ -1,4 +1,10 @@
 package ee.taltech.veebiarendus.backend.controller;
 
-public record TicketDto(String departure, String destination) {
+import lombok.Data;
+
+@Data
+public class TicketDto {
+
+    private String departure;
+    private String destination;
 }
