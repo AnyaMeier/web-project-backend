@@ -8,7 +8,7 @@ import java.util.List;
 @RequestMapping("api/ticket")
 @RestController
 public class TicketController {
-    public TicketService ticketService;
+    public final TicketService ticketService;
 
     public TicketController(TicketService ticketService) {
         this.ticketService = ticketService;
