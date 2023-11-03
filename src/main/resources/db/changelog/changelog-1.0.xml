@@ -16,4 +16,7 @@
             <column name="destination" type="text" />
         </createTable>
     </changeSet>
+    <changeSet id="03-11-2023 Change table name" author="Anna Meier">
+        <renameTable oldTableName="tickets" newTableName="ticket"/>
+    </changeSet>
 </databaseChangeLog>
