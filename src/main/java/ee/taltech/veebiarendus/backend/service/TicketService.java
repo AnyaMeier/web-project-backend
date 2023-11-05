@@ -41,6 +41,12 @@ public class TicketService {
         return tickets.stream().map(TicketMapper.INSTANCE::entityToTicketDto).toList();
     }
 
+    public List<TicketDto> findTicketsByDepAndDest(String departure, String destination) {
+        List<TicketDto> byDeparture = findTicketsByDeparture(departure);
+        List<TicketDto> byDestination = findTicketsByDestination(destination);
+        return byDeparture.stream().filter(byDestination::contains).toList();
+    }
+
     public void updateTicketInfo(Long id, TicketDto ticket) {
         Optional<Ticket> entity = ticketRepository.findById(id);
         if (entity.isPresent()) {
