@@ -40,6 +40,11 @@ public class TicketController {
         return ticketService.findTicketsByDestination(destination);
     }
 
+    @GetMapping("find/{departure}/{destination}")
+    public List<TicketDto> findTicketsByDepAndDest(@PathVariable String departure, @PathVariable String destination) {
+        return ticketService.findTicketsByDepAndDest(departure, destination);
+    }
+
 
     @PutMapping("{id}")
     public void updateTicketInfo(@PathVariable Long id, @RequestBody TicketDto ticket) {
