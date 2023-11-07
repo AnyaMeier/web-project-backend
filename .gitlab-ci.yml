@@ -7,8 +7,8 @@ build-job:
   only:
     refs:
       - main
-    tags:
-      - main
-    script:
-      - ./gradlew build
-      - docker build  -t iti0302-2023-backend
+  tags:
+    - main
+  script:
+    - ./gradlew build
+    - docker build  -t iti0302-2023-backend
