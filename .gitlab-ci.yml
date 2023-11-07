@@ -1,0 +1,14 @@
+stages:
+  - build
+  - deploy
+
+build-job:
+  stage: build
+  only:
+    refs:
+      - main
+  tags:
+    - main
+  script:
+    - ./gradlew build
+    - docker build  -t iti0302-2023-backend
