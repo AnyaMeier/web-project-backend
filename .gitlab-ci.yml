@@ -10,6 +10,7 @@ build test-backend:
   tags:
     - main
   script:
+    - chmod +x ./gradlew
     - ./gradlew build
     - docker build -t iti0302-2023-backend .
 
