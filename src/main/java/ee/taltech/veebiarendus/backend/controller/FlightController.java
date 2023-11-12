@@ -52,4 +52,8 @@ public class FlightController {
     public void deleteFlight(@PathVariable Long id) {
         flightorooService.deleteFlight(id);
     }
+    @GetMapping("ticket/{id}")
+    public TicketDto findTicketByID(@PathVariable Long id) {
+        return flightorooService.findTicketByID(id);
+    }
 }
