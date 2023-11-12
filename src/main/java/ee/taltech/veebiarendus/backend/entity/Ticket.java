@@ -10,10 +10,10 @@ import lombok.Setter;
 @Getter @Setter
 @Entity
 public class Ticket {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String departure;
-    private String destination;
+    private Long flight;
+    private String seat;
+    private float price;
 }

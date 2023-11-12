@@ -1,0 +1,55 @@
+package ee.taltech.veebiarendus.backend.controller;
+
+import ee.taltech.veebiarendus.backend.service.FlightorooService;
+import org.springframework.web.bind.annotation.*;
+import lombok.RequiredArgsConstructor;
+import java.util.List;
+
+@RequestMapping("api/flight")
+@RestController
+@RequiredArgsConstructor
+
+public class FlightController {
+    public final FlightorooService flightorooService;
+
+    @PostMapping
+    public void addFlight(@RequestBody FlightDto flight) {
+        flightorooService.addFlight(flight);
+    }
+
+    @GetMapping("{id}")
+    public FlightDto findFlightByID(@PathVariable Long id) {
+        return flightorooService.findFlightByID(id);
+    }
+
+    @GetMapping
+    public List<FlightDto> findAllFlights() {
+        return flightorooService.findAllFlights();
+    }
+
+    @GetMapping("departure/{departure}")
+    public List<FlightDto> findFlightsByDeparture(@PathVariable String departure) {
+        return flightorooService.findFlightsByDeparture(departure);
+    }
+
+    @GetMapping("destination/{destination}")
+    public List<FlightDto> findFlightsByDestination(@PathVariable String destination) {
+        return flightorooService.findFlightsByDestination(destination);
+    }
+
+    @GetMapping("find/{departure}/{destination}")
+    public List<FlightDto> findFlightsByDepAndDest(@PathVariable String departure, @PathVariable String destination) {
+        return flightorooService.findFlightsByDepAndDest(departure, destination);
+    }
+
+
+    @PutMapping("{id}")
+    public void updateFlightInfo(@PathVariable Long id, @RequestBody FlightDto flight) {
+        flightorooService.updateFlightInfo(id, flight);
+    }
+
+    @DeleteMapping("{id}")
+    public void deleteFlight(@PathVariable Long id) {
+        flightorooService.deleteFlight(id);
+    }
+}

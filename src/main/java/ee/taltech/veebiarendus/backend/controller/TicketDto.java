@@ -5,6 +5,8 @@ import lombok.Data;
 @Data
 public class TicketDto {
 
-    private String departure;
-    private String destination;
+    private Long id;
+    private Long flight;
+    private String seat;
+    private float price;
 }

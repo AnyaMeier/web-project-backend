@@ -53,4 +53,54 @@
             <column name="price" type="decimal(10,2)"/>
         </createTable>
     </changeSet>
+    <changeSet id="12-11-2023 Add data to the database" author="Anna Meier">
+        <insert tableName="airport">
+            <column name="id" valueNumeric="1" />
+            <column name="name" value="Tallinn" />
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="2" />
+            <column name="name" value="London" />
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="3" />
+            <column name="name" value="Helsinki" />
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="1"/>
+            <column name="departure" valueNumeric="1"/>
+            <column name="destination" valueNumeric="2"/>
+            <column name="departuredate" valueDate="2023-12-01"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="2"/>
+            <column name="departure" valueNumeric="3"/>
+            <column name="destination" valueNumeric="1"/>
+            <column name="departuredate" valueDate="2023-10-11"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="3"/>
+            <column name="departure" valueNumeric="2"/>
+            <column name="destination" valueNumeric="3"/>
+            <column name="departuredate" valueDate="2023-05-21"/>
+        </insert>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="1"/>
+            <column name="flight_instance" valueNumeric="1"/>
+            <column name="seat_number" value="12A"/>
+            <column name="price" valueNumeric="60.00"/>
+        </insert>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="2"/>
+            <column name="flight_instance" valueNumeric="2"/>
+            <column name="seat_number" value="05B"/>
+            <column name="price" valueNumeric="70.00"/>
+        </insert>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="3"/>
+            <column name="flight_instance" valueNumeric="3"/>
+            <column name="seat_number" value="15C"/>
+            <column name="price" valueNumeric="50.00"/>
+        </insert>
+    </changeSet>
 </databaseChangeLog>
