@@ -7,16 +7,50 @@
       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd
       http://www.liquibase.org/xml/ns/pro
       http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd">
-    <changeSet  author="Anna Meier"  id="02-11-2023 Create a tickets table">
+    <changeSet author="Anna Meier" id="02-11-2023 Create a tickets table">
         <createTable tableName="tickets">
-            <column  name="id"  type="INTEGER" autoIncrement="true">
-                <constraints  nullable="false"  primaryKey="true"  unique="true"/>
+            <column name="id" type="INTEGER" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" unique="true"/>
             </column>
-            <column  name="departure"  type="text" />
-            <column name="destination" type="text" />
+            <column name="departure" type="text"/>
+            <column name="destination" type="text"/>
         </createTable>
     </changeSet>
     <changeSet id="03-11-2023 Change table name" author="Anna Meier">
         <renameTable oldTableName="tickets" newTableName="ticket"/>
+    </changeSet>
+    <changeSet id="12-11-2023 Implement new database structure" author="Andreas Ayrton Luhala">
+        <dropTable tableName="ticket"/>
+        <createTable tableName="airport">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)"/>
+        </createTable>
+        <createTable tableName="flight">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="departure" type="int">
+                <constraints nullable="false" foreignKeyName="fk_departure_airport"
+                             references="airport(id)"/>
+            </column>
+            <column name="destination" type="int">
+                <constraints nullable="false" foreignKeyName="fk_destination_airport"
+                             references="airport(id)"/>
+            </column>
+            <column name="departuredate" type="date"/>
+        </createTable>
+        <createTable tableName="ticket">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="flight_instance" type="int">
+                <constraints nullable="false" foreignKeyName="fk_flight"
+                             references="flight(id)"/>
+            </column>
+            <column name="seat_number" type="varchar(10)"/>
+            <column name="price" type="decimal(10,2)"/>
+        </createTable>
     </changeSet>
 </databaseChangeLog>
