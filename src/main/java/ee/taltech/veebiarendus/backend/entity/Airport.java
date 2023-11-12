@@ -9,11 +9,9 @@ import lombok.Setter;
 
 @Getter @Setter
 @Entity
-public class Ticket {
-
+public class Airport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String departure;
-    private String destination;
+    private String name;
 }
