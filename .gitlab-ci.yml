@@ -13,8 +13,8 @@ build test-backend:
     - chmod +x ./gradlew
     - ./gradlew build
     - docker build -t iti0302-2023-backend .
-    - docker tag iti0302-2023-backend:latest sh0rts1ghted/veebirakenduse_projekt:latest
-    - docker push sh0rts1ghted/veebirakenduse_projekt:latest
+    - docker tag iti0302-2023-backend:latest sh0rts1ghted/veebirakenduse_projekt:back
+    - docker push sh0rts1ghted/veebirakenduse_projekt:back
 
 deploy test-backend:
   stage: deploy
