@@ -14,6 +14,6 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long flight;
-    private String seat;
+    private String seatNumber;
     private float price;
 }

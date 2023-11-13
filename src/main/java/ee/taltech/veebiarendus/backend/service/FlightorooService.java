@@ -34,6 +34,10 @@ public class FlightorooService {
     }
 
     public TicketDto findTicketByID(Long id) {
+        if (!ticketRepository.existsById(id)) {
+            Ticket ticket = new Ticket();
+            return TicketMapper.INSTANCE.entityToTicketDto(ticket);
+        }
         Ticket ticket = ticketRepository.getReferenceById(id);
         return TicketMapper.INSTANCE.entityToTicketDto(ticket);
     }
