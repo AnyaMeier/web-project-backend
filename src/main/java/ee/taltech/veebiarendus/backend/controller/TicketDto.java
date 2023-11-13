@@ -7,6 +7,6 @@ public class TicketDto {
 
     private Long id;
     private Long flight;
-    private String seat;
+    private String seatNumber;
     private float price;
 }

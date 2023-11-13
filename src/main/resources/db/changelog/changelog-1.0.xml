@@ -103,4 +103,7 @@
             <column name="price" valueNumeric="50.00"/>
         </insert>
     </changeSet>
+    <changeSet id="13.11.2023 change flight instance column name" author="Helen Atspol">
+        <renameColumn tableName="ticket" oldColumnName="flight_instance" newColumnName="flight"/>
+    </changeSet>
 </databaseChangeLog>
