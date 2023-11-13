@@ -11,6 +11,10 @@ import java.util.List;
 
 public class FlightController {
     public final FlightorooService flightorooService;
+    @GetMapping("hello")
+    public String hello(){
+        return "hello";
+    }
 
     @PostMapping
     public void addFlight(@RequestBody FlightDto flight) {
