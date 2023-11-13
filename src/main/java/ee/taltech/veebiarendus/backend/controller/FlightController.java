@@ -11,7 +11,7 @@ import java.util.List;
 
 public class FlightController {
     public final FlightorooService flightorooService;
-    @GetMapping("hello")
+    @GetMapping("/hello")
     public String hello(){
         return "hello";
     }
