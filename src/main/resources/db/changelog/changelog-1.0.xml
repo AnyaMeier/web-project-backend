@@ -106,4 +106,13 @@
     <changeSet id="13.11.2023 change flight instance column name" author="Helen Atspol">
         <renameColumn tableName="ticket" oldColumnName="flight_instance" newColumnName="flight"/>
     </changeSet>
+    <changeSet id="10.12.2023 add user table" author="Anna Meier">
+        <createTable tableName="user">
+            <column name="id" type="INTEGER" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" unique="true"/>
+            </column>
+            <column name="username" type="text" />
+            <column name="password" type="text" />
+        </createTable>
+    </changeSet>
 </databaseChangeLog>
