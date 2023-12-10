@@ -32,14 +32,17 @@ public class FlightorooService {
     private final SecurityConfiguration securityConfiguration = new SecurityConfiguration();
     private final PasswordEncoder passwordEncoder = securityConfiguration.passwordEncoder();
 
-    public void createUser(CreateUserRequest body) {
-        // needs a check to see if username already exists
+    public void createUser(UserDto body) throws Exception {
+        if (userRepository.findUserByName(body.getUsername()) != null) {
+            throw new Exception("User already exists."); // needs its own exception
+        }
+
         User entity = UserMapper.INSTANCE.dtoToUserEntity(body);
         entity.setPassword(passwordEncoder.encode(body.getPassword()));
         userRepository.save(entity);
     }
 
-    public String login(CreateUserRequest body) throws Exception {
+    public String login(UserDto body) throws Exception {
         String encodedPassword = userRepository.findUserByName(body.getUsername()).getPassword();
         boolean correctPassword = passwordEncoder.matches(body.getPassword(), encodedPassword);
         if (!correctPassword) {

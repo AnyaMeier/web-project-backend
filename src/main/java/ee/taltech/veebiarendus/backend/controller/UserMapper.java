@@ -9,7 +9,7 @@ import org.mapstruct.factory.Mappers;
 public interface UserMapper {
 
     UserMapper INSTANCE = Mappers.getMapper(UserMapper.class);
-    CreateUserRequest entityToUserDto(User entity);
+    UserDto entityToUserDto(User entity);
     @Mapping(target = "id", ignore = true)
-    User dtoToUserEntity(CreateUserRequest dto);
+    User dtoToUserEntity(UserDto dto);
 }

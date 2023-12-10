@@ -17,12 +17,12 @@ public class FlightController {
     }
 
     @PostMapping("user")
-    public void createUser(@RequestBody CreateUserRequest body) {
+    public void createUser(@RequestBody UserDto body) throws Exception {
         flightorooService.createUser(body);
     }
 
     @PostMapping("login")
-    public String login(@RequestBody CreateUserRequest body) throws Exception { // needs its own exception
+    public String login(@RequestBody UserDto body) throws Exception { // needs its own exception
         return flightorooService.login(body);
     }
 
