@@ -8,7 +8,6 @@ import java.util.List;
 @RequestMapping("api/flight")
 @RestController
 @RequiredArgsConstructor
-
 public class FlightController {
     public final FlightorooService flightorooService;
     @GetMapping("/hello")
@@ -17,12 +16,12 @@ public class FlightController {
     }
 
     @PostMapping("user")
-    public void createUser(@RequestBody UserDto body) throws Exception {
+    public void createUser(@RequestBody UserDto body) {
         flightorooService.createUser(body);
     }
 
     @PostMapping("login")
-    public String login(@RequestBody UserDto body) throws Exception { // needs its own exception
+    public String login(@RequestBody UserDto body) {
         return flightorooService.login(body);
     }
 

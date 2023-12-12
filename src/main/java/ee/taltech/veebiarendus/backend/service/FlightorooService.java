@@ -10,10 +10,10 @@ import ee.taltech.veebiarendus.backend.repository.AirportRepository;
 import ee.taltech.veebiarendus.backend.repository.FlightRepository;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
 import ee.taltech.veebiarendus.backend.repository.UserRepository;
-import ee.taltech.veebiarendus.backend.security.SecurityConfiguration;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +22,7 @@ import java.util.*;
 
 import lombok.RequiredArgsConstructor;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class FlightorooService {
@@ -30,8 +31,7 @@ public class FlightorooService {
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
     private final Key jwtSecretKey = Keys.hmacShaKeyFor("Super-duper secret key that nobody knows, not even me".getBytes());
-    private final SecurityConfiguration securityConfiguration = new SecurityConfiguration(); // ?
-    private final PasswordEncoder passwordEncoder = securityConfiguration.passwordEncoder(); // ?
+    private final PasswordEncoder passwordEncoder;
 
     public void createUser(UserDto body) throws ApplicationException {
         if (userRepository.findUserByName(body.getUsername()) != null) {
@@ -52,9 +52,10 @@ public class FlightorooService {
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", body.getUsername());
         return Jwts.builder()
-                .setSubject("")  // needs a link
+                .setSubject("flightoroo.hopto.org")
                 .addClaims(claims)
-                .setIssuedAt(new Date())
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .signWith(jwtSecretKey, SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -111,8 +112,9 @@ public class FlightorooService {
 
     public void deleteFlight(Long id) {
         if (!flightRepository.existsById(id)) {
-            throw new IllegalStateException("flight does not exist");
+            throw new ApplicationException("Flight does not exist.");
         }
         flightRepository.deleteById(id);
     }
 }
+
