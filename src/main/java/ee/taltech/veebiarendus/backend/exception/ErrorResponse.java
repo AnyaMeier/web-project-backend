@@ -1,10 +1,4 @@
 package ee.taltech.veebiarendus.backend.exception;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-
-@Data
-@AllArgsConstructor
-public class ErrorResponse {
-    private String message;
+public record ErrorResponse(String message) {
 }
