@@ -5,6 +5,7 @@ import ee.taltech.veebiarendus.backend.entity.Airport;
 import ee.taltech.veebiarendus.backend.entity.Flight;
 import ee.taltech.veebiarendus.backend.entity.Ticket;
 import ee.taltech.veebiarendus.backend.entity.User;
+import ee.taltech.veebiarendus.backend.exception.ApplicationException;
 import ee.taltech.veebiarendus.backend.repository.AirportRepository;
 import ee.taltech.veebiarendus.backend.repository.FlightRepository;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
@@ -29,12 +30,12 @@ public class FlightorooService {
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
     private final Key jwtSecretKey = Keys.hmacShaKeyFor("Super-duper secret key that nobody knows, not even me".getBytes());
-    private final SecurityConfiguration securityConfiguration = new SecurityConfiguration();
-    private final PasswordEncoder passwordEncoder = securityConfiguration.passwordEncoder();
+    private final SecurityConfiguration securityConfiguration = new SecurityConfiguration(); // ?
+    private final PasswordEncoder passwordEncoder = securityConfiguration.passwordEncoder(); // ?
 
-    public void createUser(UserDto body) throws Exception {
+    public void createUser(UserDto body) throws ApplicationException {
         if (userRepository.findUserByName(body.getUsername()) != null) {
-            throw new Exception("User already exists."); // needs its own exception
+            throw new ApplicationException("User already exists.");
         }
 
         User entity = UserMapper.INSTANCE.dtoToUserEntity(body);
@@ -42,11 +43,11 @@ public class FlightorooService {
         userRepository.save(entity);
     }
 
-    public String login(UserDto body) throws Exception {
+    public String login(UserDto body) throws ApplicationException {
         String encodedPassword = userRepository.findUserByName(body.getUsername()).getPassword();
         boolean correctPassword = passwordEncoder.matches(body.getPassword(), encodedPassword);
         if (!correctPassword) {
-            throw new Exception("Wrong username or password"); // needs its own exception
+            throw new ApplicationException("Wrong username or password.");
         }
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", body.getUsername());
