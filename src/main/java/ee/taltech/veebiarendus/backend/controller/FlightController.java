@@ -8,12 +8,21 @@ import java.util.List;
 @RequestMapping("api/flight")
 @RestController
 @RequiredArgsConstructor
-
 public class FlightController {
     public final FlightorooService flightorooService;
     @GetMapping("/hello")
     public String hello(){
         return "hello";
+    }
+
+    @PostMapping("user")
+    public void createUser(@RequestBody UserDto body) {
+        flightorooService.createUser(body);
+    }
+
+    @PostMapping("login")
+    public String login(@RequestBody UserDto body) {
+        return flightorooService.login(body);
     }
 
     @PostMapping

@@ -1,27 +1,64 @@
 package ee.taltech.veebiarendus.backend.service;
 
-import ee.taltech.veebiarendus.backend.controller.FlightDto;
-import ee.taltech.veebiarendus.backend.controller.FlightMapper;
-import ee.taltech.veebiarendus.backend.controller.TicketDto;
-import ee.taltech.veebiarendus.backend.controller.TicketMapper;
+import ee.taltech.veebiarendus.backend.controller.*;
 import ee.taltech.veebiarendus.backend.entity.Airport;
 import ee.taltech.veebiarendus.backend.entity.Flight;
 import ee.taltech.veebiarendus.backend.entity.Ticket;
+import ee.taltech.veebiarendus.backend.entity.User;
+import ee.taltech.veebiarendus.backend.exception.ApplicationException;
 import ee.taltech.veebiarendus.backend.repository.AirportRepository;
 import ee.taltech.veebiarendus.backend.repository.FlightRepository;
 import ee.taltech.veebiarendus.backend.repository.TicketRepository;
+import ee.taltech.veebiarendus.backend.repository.UserRepository;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import java.security.Key;
+import java.util.*;
+
 import lombok.RequiredArgsConstructor;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class FlightorooService {
     private final FlightRepository flightRepository;
     private final AirportRepository airportRepository;
     private final TicketRepository ticketRepository;
+    private final UserRepository userRepository;
+    private final Key jwtSecretKey = Keys.hmacShaKeyFor("Super-duper secret key that nobody knows, not even me".getBytes());
+    private final PasswordEncoder passwordEncoder;
+
+    public void createUser(UserDto body) throws ApplicationException {
+        if (userRepository.findUserByName(body.getUsername()) != null) {
+            throw new ApplicationException("User already exists.");
+        }
+
+        User entity = UserMapper.INSTANCE.dtoToUserEntity(body);
+        entity.setPassword(passwordEncoder.encode(body.getPassword()));
+        userRepository.save(entity);
+    }
+
+    public String login(UserDto body) throws ApplicationException {
+        String encodedPassword = userRepository.findUserByName(body.getUsername()).getPassword();
+        boolean correctPassword = passwordEncoder.matches(body.getPassword(), encodedPassword);
+        if (!correctPassword) {
+            throw new ApplicationException("Wrong username or password.");
+        }
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("username", body.getUsername());
+        return Jwts.builder()
+                .setSubject("flightoroo.hopto.org")
+                .addClaims(claims)
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                .signWith(jwtSecretKey, SignatureAlgorithm.HS256)
+                .compact();
+    }
 
     public void addFlight(FlightDto flight) {
         Flight entity = FlightMapper.INSTANCE.dtoToFlightEntity(flight);
@@ -75,8 +112,9 @@ public class FlightorooService {
 
     public void deleteFlight(Long id) {
         if (!flightRepository.existsById(id)) {
-            throw new IllegalStateException("flight does not exist");
+            throw new ApplicationException("Flight does not exist.");
         }
         flightRepository.deleteById(id);
     }
 }
+
