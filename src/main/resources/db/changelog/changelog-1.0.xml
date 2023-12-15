@@ -115,4 +115,7 @@
             <column name="password" type="text" />
         </createTable>
     </changeSet>
+    <changeSet id="15.12.2023 change user table's name" author="Anna Meier">
+        <renameTable oldTableName="user" newTableName="users" />
+    </changeSet>
 </databaseChangeLog>
