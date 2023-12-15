@@ -56,7 +56,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         return Jwts.parserBuilder()
                 .setSigningKey(jwtSecretKey)
                 .build()
-                .parseClaimsJwt(token)
+                .parseClaimsJws(token)
                 .getBody();
     }
 
