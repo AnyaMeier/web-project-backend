@@ -34,7 +34,7 @@ public class FlightorooService {
     private final PasswordEncoder passwordEncoder;
 
     public void createUser(UserDto body) throws ApplicationException {
-        if (userRepository.findUserByName(body.getUsername()) != null) {
+        if (userRepository.existsByUsername(body.getUsername())) {
             throw new ApplicationException("User already exists.");
         }
 
