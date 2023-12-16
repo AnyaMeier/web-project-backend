@@ -1,5 +1,6 @@
 package ee.taltech.veebiarendus.backend.service;
 
+import ee.taltech.veebiarendus.backend.api.CatFactDto;
 import ee.taltech.veebiarendus.backend.controller.*;
 import ee.taltech.veebiarendus.backend.entity.Airport;
 import ee.taltech.veebiarendus.backend.entity.Flight;
@@ -21,6 +22,7 @@ import java.security.Key;
 import java.util.*;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.client.RestTemplate;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -32,6 +34,7 @@ public class FlightorooService {
     private final UserRepository userRepository;
     private final Key jwtSecretKey = Keys.hmacShaKeyFor("Super-duper secret key that nobody knows, not even me".getBytes());
     private final PasswordEncoder passwordEncoder;
+    private final RestTemplate restTemplate;
 
     public void createUser(UserDto body) throws ApplicationException {
         if (userRepository.existsByUsername(body.getUsername())) {
@@ -51,13 +54,7 @@ public class FlightorooService {
         }
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", body.getUsername());
-        return Jwts.builder()
-                .setSubject("flightoroo.hopto.org")
-                .addClaims(claims)
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
-                .signWith(jwtSecretKey, SignatureAlgorithm.HS256)
-                .compact();
+        return Jwts.builder().setSubject("flightoroo.hopto.org").addClaims(claims).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24)).signWith(jwtSecretKey, SignatureAlgorithm.HS256).compact();
     }
 
     public void addFlight(FlightDto flight) {
@@ -83,6 +80,7 @@ public class FlightorooService {
         List<Flight> flights = flightRepository.findAll();
         return flights.stream().map(FlightMapper.INSTANCE::entityToFlightDto).toList();
     }
+
     public List<FlightDto> findFlightsByDeparture(String departure) {
         Airport airport = airportRepository.findAirportByName(departure);
         List<Flight> flights = flightRepository.findFlightByDeparture(airport.getId());
@@ -115,6 +113,15 @@ public class FlightorooService {
             throw new ApplicationException("Flight does not exist.");
         }
         flightRepository.deleteById(id);
+    }
+
+    public String getCatFact() throws ApplicationException {
+        Optional<CatFactDto> response = Optional.ofNullable(restTemplate
+                .getForObject("https://catfact.ninja/fact?max_length=140", CatFactDto.class));
+        if (response.isEmpty()) {
+            throw new ApplicationException("API error.");
+        }
+        return response.get().getFact();
     }
 }
 
