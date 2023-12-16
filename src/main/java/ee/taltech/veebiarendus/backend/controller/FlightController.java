@@ -69,4 +69,9 @@ public class FlightController {
     public TicketDto findTicketByID(@PathVariable Long id) {
         return flightorooService.findTicketByID(id);
     }
+
+    @GetMapping("/cat")
+    public String getCatFact() {
+        return flightorooService.getCatFact();
+    }
 }
