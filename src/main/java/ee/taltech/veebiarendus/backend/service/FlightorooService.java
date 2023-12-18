@@ -47,6 +47,9 @@ public class FlightorooService {
     }
 
     public String login(UserDto body) throws ApplicationException {
+        if (!userRepository.existsByUsername(body.getUsername())) {
+            throw new ApplicationException("User does not exist.");
+        }
         String encodedPassword = userRepository.findUserByName(body.getUsername()).getPassword();
         boolean correctPassword = passwordEncoder.matches(body.getPassword(), encodedPassword);
         if (!correctPassword) {
@@ -54,7 +57,13 @@ public class FlightorooService {
         }
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", body.getUsername());
-        return Jwts.builder().setSubject("flightoroo.hopto.org").addClaims(claims).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24)).signWith(jwtSecretKey, SignatureAlgorithm.HS256).compact();
+        return Jwts.builder()
+                .setSubject("flightoroo.hopto.org")
+                .addClaims(claims)
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                .signWith(jwtSecretKey, SignatureAlgorithm.HS256)
+                .compact();
     }
 
     public void addFlight(FlightDto flight) {

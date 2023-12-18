@@ -1,6 +1,7 @@
 package ee.taltech.veebiarendus.backend.security;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.FilterChain;
@@ -36,12 +37,17 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             chain.doFilter(request, response);
             return;
         }
-        Claims tokenBody = parseToken(jwt.get());
 
-        SecurityContext context = SecurityContextHolder.getContext();
-        context.setAuthentication(buildAuthToken(tokenBody));
+        try {
+            Claims tokenBody = parseToken(jwt.get());
 
-        chain.doFilter(request, response);
+            SecurityContext context = SecurityContextHolder.getContext();
+            context.setAuthentication(buildAuthToken(tokenBody));
+
+            chain.doFilter(request, response);
+        } catch (ExpiredJwtException e) {
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, e.getMessage());
+        }
     }
 
     private Optional<String> getToken(HttpServletRequest request) {

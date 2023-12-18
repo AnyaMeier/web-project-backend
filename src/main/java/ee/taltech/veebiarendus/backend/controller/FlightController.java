@@ -55,7 +55,6 @@ public class FlightController {
         return flightorooService.findFlightsByDepAndDest(departure, destination);
     }
 
-
     @PutMapping("{id}")
     public void updateFlightInfo(@PathVariable Long id, @RequestBody FlightDto flight) {
         flightorooService.updateFlightInfo(id, flight);
@@ -65,6 +64,7 @@ public class FlightController {
     public void deleteFlight(@PathVariable Long id) {
         flightorooService.deleteFlight(id);
     }
+
     @GetMapping("ticket/{id}")
     public TicketDto findTicketByID(@PathVariable Long id) {
         return flightorooService.findTicketByID(id);
