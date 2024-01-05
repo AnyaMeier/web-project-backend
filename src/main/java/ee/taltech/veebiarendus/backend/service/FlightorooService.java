@@ -15,6 +15,11 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.core.parameters.P;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -85,9 +90,11 @@ public class FlightorooService {
         return TicketMapper.INSTANCE.entityToTicketDto(ticket);
     }
 
-    public List<FlightDto> findAllFlights() {
-        List<Flight> flights = flightRepository.findAll();
-        return flights.stream().map(FlightMapper.INSTANCE::entityToFlightDto).toList();
+    public List<FlightDto> findAllFlights(String sortField, String sortOrder) {
+        Sort sort = Sort.by(Sort.Direction.fromString(sortOrder), sortField);
+        Pageable pageRequest = PageRequest.of(0, 5, sort);
+        Page<Flight> flights = flightRepository.findAll(pageRequest);
+        return flights.getContent().stream().map(FlightMapper.INSTANCE::entityToFlightDto).toList();
     }
 
     public List<FlightDto> findFlightsByDeparture(String departure) {
