@@ -3,6 +3,7 @@ package ee.taltech.veebiarendus.backend.controller;
 import ee.taltech.veebiarendus.backend.service.FlightorooService;
 import org.springframework.web.bind.annotation.*;
 import lombok.RequiredArgsConstructor;
+
 import java.util.List;
 
 @RequestMapping("api/flight")
@@ -10,8 +11,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FlightController {
     public final FlightorooService flightorooService;
+
     @GetMapping("/hello")
-    public String hello(){
+    public String hello() {
         return "hello";
     }
 
@@ -36,8 +38,10 @@ public class FlightController {
     }
 
     @GetMapping
-    public List<FlightDto> findAllFlights() {
-        return flightorooService.findAllFlights();
+    public List<FlightDto> findAllFlights(
+            @RequestParam(name = "sort", required = false, defaultValue = "departuredate") String sortField,
+            @RequestParam(name = "order", required = false, defaultValue = "asc") String sortOrder) {
+        return flightorooService.findAllFlights(sortField, sortOrder);
     }
 
     @GetMapping("departure/{departure}")
