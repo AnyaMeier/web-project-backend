@@ -90,9 +90,9 @@ public class FlightorooService {
         return TicketMapper.INSTANCE.entityToTicketDto(ticket);
     }
 
-    public List<FlightDto> findAllFlights(String sortField, String sortOrder) {
+    public List<FlightDto> findAllFlights(String page, String size, String sortField, String sortOrder) {
         Sort sort = Sort.by(Sort.Direction.fromString(sortOrder), sortField);
-        Pageable pageRequest = PageRequest.of(0, 5, sort);
+        Pageable pageRequest = PageRequest.of(Integer.parseInt(page), Integer.parseInt(size), sort);
         Page<Flight> flights = flightRepository.findAll(pageRequest);
         return flights.getContent().stream().map(FlightMapper.INSTANCE::entityToFlightDto).toList();
     }

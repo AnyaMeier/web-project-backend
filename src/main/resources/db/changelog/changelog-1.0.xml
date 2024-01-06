@@ -55,16 +55,16 @@
     </changeSet>
     <changeSet id="12-11-2023 Add data to the database" author="Anna Meier">
         <insert tableName="airport">
-            <column name="id" valueNumeric="1" />
-            <column name="name" value="Tallinn" />
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Tallinn"/>
         </insert>
         <insert tableName="airport">
-            <column name="id" valueNumeric="2" />
-            <column name="name" value="London" />
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="London"/>
         </insert>
         <insert tableName="airport">
-            <column name="id" valueNumeric="3" />
-            <column name="name" value="Helsinki" />
+            <column name="id" valueNumeric="3"/>
+            <column name="name" value="Helsinki"/>
         </insert>
         <insert tableName="flight">
             <column name="id" valueNumeric="1"/>
@@ -111,11 +111,171 @@
             <column name="id" type="INTEGER" autoIncrement="true">
                 <constraints nullable="false" primaryKey="true" unique="true"/>
             </column>
-            <column name="username" type="text" />
-            <column name="password" type="text" />
+            <column name="username" type="text"/>
+            <column name="password" type="text"/>
         </createTable>
     </changeSet>
     <changeSet id="15.12.2023 change user table's name" author="Anna Meier">
-        <renameTable oldTableName="user" newTableName="users" />
+        <renameTable oldTableName="user" newTableName="users"/>
+    </changeSet>
+    <changeSet id="06.01.2024 Add company name to flight table" author="Andreas Ayrton Luhala">
+        <dropTable tableName="ticket"/>
+        <dropTable tableName="flight"/>
+        <createTable tableName="flight">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="departure" type="int">
+                <constraints nullable="false" foreignKeyName="fk_departure_airport"
+                             references="airport(id)"/>
+            </column>
+            <column name="destination" type="int">
+                <constraints nullable="false" foreignKeyName="fk_destination_airport"
+                             references="airport(id)"/>
+            </column>
+            <column name="company" type="text"/>
+            <column name="departuredate" type="date"/>
+        </createTable>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="4"/>
+            <column name="name" value="New York"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="5"/>
+            <column name="name" value="Tokyo"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="6"/>
+            <column name="name" value="Sydney"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="7"/>
+            <column name="name" value="Paris"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="8"/>
+            <column name="name" value="Dubai"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="1"/>
+            <column name="departure" valueNumeric="1"/>
+            <column name="destination" valueNumeric="2"/>
+            <column name="company" value="Lufthansa"/>
+            <column name="departuredate" valueDate="2023-12-01"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="2"/>
+            <column name="departure" valueNumeric="3"/>
+            <column name="destination" valueNumeric="1"/>
+            <column name="company" value="Finnair"/>
+            <column name="departuredate" valueDate="2023-10-11"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="3"/>
+            <column name="departure" valueNumeric="2"/>
+            <column name="destination" valueNumeric="3"/>
+            <column name="company" value="Ryanair"/>
+            <column name="departuredate" valueDate="2023-05-21"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="4"/>
+            <column name="departure" valueNumeric="4"/>
+            <column name="destination" valueNumeric="5"/>
+            <column name="company" value="British Airways"/>
+            <column name="departuredate" valueDate="2024-01-15"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="5"/>
+            <column name="departure" valueNumeric="6"/>
+            <column name="destination" valueNumeric="7"/>
+            <column name="company" value="Finnair"/>
+            <column name="departuredate" valueDate="2024-02-20"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="6"/>
+            <column name="departure" valueNumeric="8"/>
+            <column name="destination" valueNumeric="4"/>
+            <column name="company" value="Emirates"/>
+            <column name="departuredate" valueDate="2024-03-10"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="7"/>
+            <column name="departure" valueNumeric="5"/>
+            <column name="destination" valueNumeric="8"/>
+            <column name="company" value="Lufthansa"/>
+            <column name="departuredate" valueDate="2024-04-22"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="8"/>
+            <column name="departure" valueNumeric="7"/>
+            <column name="destination" valueNumeric="6"/>
+            <column name="company" value="Air France"/>
+            <column name="departuredate" valueDate="2024-05-30"/>
+        </insert>
+
+        <insert tableName="flight">
+            <column name="id" valueNumeric="9"/>
+            <column name="departure" valueNumeric="1"/>
+            <column name="destination" valueNumeric="4"/>
+            <column name="company" value="Delta Airlines"/>
+            <column name="departuredate" valueDate="2024-06-05"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="10"/>
+            <column name="departure" valueNumeric="2"/>
+            <column name="destination" valueNumeric="6"/>
+            <column name="company" value="Air France"/>
+            <column name="departuredate" valueDate="2024-07-15"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="11"/>
+            <column name="departure" valueNumeric="3"/>
+            <column name="destination" valueNumeric="5"/>
+            <column name="company" value="Singapore Airlines"/>
+            <column name="departuredate" valueDate="2024-08-20"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="12"/>
+            <column name="departure" valueNumeric="7"/>
+            <column name="destination" valueNumeric="8"/>
+            <column name="company" value="Lufthansa"/>
+            <column name="departuredate" valueDate="2024-09-01"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="13"/>
+            <column name="departure" valueNumeric="5"/>
+            <column name="destination" valueNumeric="3"/>
+            <column name="company" value="Finnair"/>
+            <column name="departuredate" valueDate="2024-10-10"/>
+        </insert>
+        <createTable tableName="ticket">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="flight_instance" type="int">
+                <constraints nullable="false" foreignKeyName="fk_flight"
+                             references="flight(id)"/>
+            </column>
+            <column name="seat_number" type="varchar(10)"/>
+            <column name="price" type="decimal(10,2)"/>
+        </createTable>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="1"/>
+            <column name="flight_instance" valueNumeric="1"/>
+            <column name="seat_number" value="12A"/>
+            <column name="price" valueNumeric="60.00"/>
+        </insert>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="2"/>
+            <column name="flight_instance" valueNumeric="2"/>
+            <column name="seat_number" value="05B"/>
+            <column name="price" valueNumeric="70.00"/>
+        </insert>
+        <insert tableName="ticket">
+            <column name="id" valueNumeric="3"/>
+            <column name="flight_instance" valueNumeric="3"/>
+            <column name="seat_number" value="15C"/>
+            <column name="price" valueNumeric="50.00"/>
+        </insert>
     </changeSet>
 </databaseChangeLog>
