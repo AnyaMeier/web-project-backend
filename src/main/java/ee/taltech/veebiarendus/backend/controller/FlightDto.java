@@ -8,7 +8,8 @@ import java.util.Date;
 public class FlightDto {
 
     private Integer id;
-    private Long departure;
-    private Long destination;
+    private String departure;
+    private String destination;
+    private String company;
     private Date departuredate;
 }

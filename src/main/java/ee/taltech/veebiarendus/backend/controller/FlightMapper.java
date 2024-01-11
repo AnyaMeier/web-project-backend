@@ -9,6 +9,8 @@ import org.mapstruct.factory.Mappers;
 public interface FlightMapper {
 
     FlightMapper INSTANCE = Mappers.getMapper(FlightMapper.class);
+    @Mapping(source = "departureAirport.name", target = "departure")
+    @Mapping(source = "destinationAirport.name", target = "destination")
     FlightDto entityToFlightDto(Flight entity);
     @Mapping(target = "id", ignore = true)
     Flight dtoToFlightEntity(FlightDto dto);
