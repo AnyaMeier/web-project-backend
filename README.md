@@ -1,16 +1,36 @@
-# iti0302-2023-backend Readme
+# Flight-o-roo
 **Team 5**
 
-## Project description
-The aim of this project is to create backend for flight ticket sales website "Flighto-o-roo".
+## Introduction
+The aim of this project is to create backend for plane ticket search website "Flighto-o-roo".
 Backend is made with Java, JavaSpring and Postgres is used for database.
 
-Link to GitLab: https://gitlab.cs.ttu.ee/heatsp/iti0302-2023-backend
+## Authors
 
-## Usage
-This project can run both locally and through server.
-To run it locally, at first, project database must be
-started in Docker and then application can be run in file "Iti03023023BackendApplication".
-To see the project working completely with frontend one can go to the following website:
-https://flightoroo.hopto.org/
+- Andreas Ayrton Luhala (anluha@taltech.ee)
+- Anna Meier (ameier@taltech.ee)
+- Helen Atspol (heatsp@taaltech.ee)
 
+## Technologies used
+- Java 17
+- Spring Boot
+- PostgeSQL
+- MapStruct 1.5.3
+- Spring Security
+- Liquibase
+- Lombok
+
+## Setting Up the Development Environment
+### Prerequisites
+
+- Java version 17 or later
+- PostgreSQL version 16 or later (Database running)
+- Docker
+
+### Setup
+Clone the repository: ``git clone https://gitlab.cs.ttu.ee/heatsp/iti0302-2023-backend``
+
+Start ``Docker`` on the computer separately from the project. Write ``docker-compose up`` in the terminal of the project. 
+
+Find "Iti0302BackendApplication" file in src/main/java directory in ee.taltech.veebiarendus.backend package.
+Run this file.
