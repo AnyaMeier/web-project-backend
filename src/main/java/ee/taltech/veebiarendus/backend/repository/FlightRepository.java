@@ -13,4 +13,7 @@ public interface FlightRepository extends JpaRepository<Flight, Long> {
 
     @Query("SELECT t FROM Flight t WHERE t.destination = ?1")
     List<Flight> findFlightByDestination(Long destination);
+
+    @Query("SELECT COUNT(t) FROM Flight t")
+    int countRows();
 }
