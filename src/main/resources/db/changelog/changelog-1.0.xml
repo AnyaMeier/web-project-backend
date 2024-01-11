@@ -278,4 +278,7 @@
             <column name="price" valueNumeric="50.00"/>
         </insert>
     </changeSet>
+    <changeSet id="11.01.2024 Change ticket column name" author="Andreas Ayrton Luhala">
+        <renameColumn tableName="ticket" oldColumnName="flight_instance" newColumnName="flight"/>
+    </changeSet>
 </databaseChangeLog>

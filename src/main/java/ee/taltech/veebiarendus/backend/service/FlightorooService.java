@@ -90,6 +90,11 @@ public class FlightorooService {
     }
 
     public List<FlightDto> findAllFlights(int page, int size, String sortField, String sortOrder) {
+        if (sortField.equals("departure")) {
+            sortField = "departureAirport";
+        } else if (sortField.equals("destination")){
+            sortField = "destinationAirport";
+        }
         Sort sort = Sort.by(Sort.Direction.fromString(sortOrder), sortField);
         Pageable pageRequest = PageRequest.of(page, size, sort);
         Page<Flight> flights = flightRepository.findAll(pageRequest);
@@ -117,8 +122,8 @@ public class FlightorooService {
     public void updateFlightInfo(Long id, FlightDto flight) {
         Optional<Flight> entity = flightRepository.findById(id);
         if (entity.isPresent()) {
-            entity.get().setDeparture(flight.getDeparture());
-            entity.get().setDestination(flight.getDestination());
+            entity.get().setDepartureAirport(airportRepository.findAirportByName(flight.getDeparture()));
+            entity.get().setDestinationAirport(airportRepository.findAirportByName(flight.getDestination()));
             flightRepository.save(entity.get());
         }
     }
