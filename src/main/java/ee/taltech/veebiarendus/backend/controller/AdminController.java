@@ -12,6 +12,6 @@ public class AdminController {
 
     @GetMapping("/hello")
     public String hello(){
-        return "hello";
+        return "Hello!";
     }
 }
