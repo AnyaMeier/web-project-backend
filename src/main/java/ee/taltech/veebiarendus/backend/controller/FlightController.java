@@ -86,8 +86,13 @@ public class FlightController {
         return flightorooService.getNumberOfFlights();
     }
 
-    @GetMapping("/book/{id}")
+    @PostMapping("/book/{id}")
     public void bookTicket(@PathVariable Long id) {
         flightorooService.bookTicket(id);
+    }
+
+    @GetMapping("/bookings/{username}")
+    public List<BookingDto> findUsersBookings(@PathVariable String username) {
+        return flightorooService.findUserBookings(username);
     }
 }

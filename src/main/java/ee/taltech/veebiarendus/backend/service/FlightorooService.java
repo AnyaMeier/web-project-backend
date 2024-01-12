@@ -2,15 +2,9 @@ package ee.taltech.veebiarendus.backend.service;
 
 import ee.taltech.veebiarendus.backend.api.CatFactDto;
 import ee.taltech.veebiarendus.backend.controller.*;
-import ee.taltech.veebiarendus.backend.entity.Airport;
-import ee.taltech.veebiarendus.backend.entity.Flight;
-import ee.taltech.veebiarendus.backend.entity.Ticket;
-import ee.taltech.veebiarendus.backend.entity.User;
+import ee.taltech.veebiarendus.backend.entity.*;
 import ee.taltech.veebiarendus.backend.exception.ApplicationException;
-import ee.taltech.veebiarendus.backend.repository.AirportRepository;
-import ee.taltech.veebiarendus.backend.repository.FlightRepository;
-import ee.taltech.veebiarendus.backend.repository.TicketRepository;
-import ee.taltech.veebiarendus.backend.repository.UserRepository;
+import ee.taltech.veebiarendus.backend.repository.*;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -36,6 +30,7 @@ public class FlightorooService {
     private final AirportRepository airportRepository;
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
+    private final BookingRepository bookingRepository;
     private final Key jwtSecretKey = Keys.hmacShaKeyFor("Super-duper secret key that nobody knows, not even me".getBytes());
     private final PasswordEncoder passwordEncoder;
     private final RestTemplate restTemplate;
@@ -159,5 +154,10 @@ public class FlightorooService {
         } else {
             throw new ApplicationException("The ticket is already booked.");
         }
+    }
+
+    public List<BookingDto> findUserBookings(String username) {
+        List<Booking> bookings = bookingRepository.findBookingsByUsername(username);
+        return bookings.stream().map(BookingMapper.INSTANCE::entityToDto).toList();
     }
 }
