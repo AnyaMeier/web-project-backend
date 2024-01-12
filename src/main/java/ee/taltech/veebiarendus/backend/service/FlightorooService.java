@@ -147,5 +147,17 @@ public class FlightorooService {
     public int getNumberOfFlights() {
         return flightRepository.countRows();
     }
-}
 
+    public void bookTicket(Long id) {
+        if (!ticketRepository.existsById(id)) {
+            throw new ApplicationException("The ticket does not exist.");
+        }
+        Optional<Ticket> ticket = ticketRepository.findById(id);
+        if (ticket.isPresent() && !ticket.get().isBooked()) {
+            ticket.get().setBooked(true);
+            ticketRepository.save(ticket.get());
+        } else {
+            throw new ApplicationException("The ticket is already booked.");
+        }
+    }
+}

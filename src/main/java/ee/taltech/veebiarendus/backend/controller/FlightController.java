@@ -85,4 +85,9 @@ public class FlightController {
     public int getNumberOfFlights() {
         return flightorooService.getNumberOfFlights();
     }
+
+    @GetMapping("/book/{id}")
+    public void bookTicket(@PathVariable Long id) {
+        flightorooService.bookTicket(id);
+    }
 }

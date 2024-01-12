@@ -9,4 +9,5 @@ public class TicketDto {
     private Long flight;
     private String seatNumber;
     private float price;
+    private boolean booked;
 }

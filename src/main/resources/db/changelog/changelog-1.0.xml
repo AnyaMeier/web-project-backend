@@ -281,4 +281,10 @@
     <changeSet id="11.01.2024 Change ticket column name" author="Andreas Ayrton Luhala">
         <renameColumn tableName="ticket" oldColumnName="flight_instance" newColumnName="flight"/>
     </changeSet>
+    <changeSet id="12.01.2024 Add column to ticket table" author="Anna Meier">
+        <addColumn tableName="ticket">
+            <column name="booked" type="boolean" defaultValue="false">
+            </column>
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>
