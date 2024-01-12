@@ -40,10 +40,11 @@ public class FlightController {
     @GetMapping
     public List<FlightDto> findAllFlights(
             @RequestParam(name = "page", required = false, defaultValue = "0") int page,
-            @RequestParam(name = "size", required = false, defaultValue = "5") int size,
+            @RequestParam(name = "size", required = false, defaultValue = "8") int size,
             @RequestParam(name = "sort", required = false, defaultValue = "departuredate") String sortField,
-            @RequestParam(name = "order", required = false, defaultValue = "asc") String sortOrder) {
-        return flightorooService.findAllFlights(page, size, sortField, sortOrder);
+            @RequestParam(name = "order", required = false, defaultValue = "asc") String sortOrder,
+            @RequestParam(name = "query", required = false) String query) {
+        return flightorooService.findAllFlights(page, size, sortField, sortOrder, query);
     }
 
     @GetMapping("departure/{departure}")

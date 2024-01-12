@@ -89,15 +89,23 @@ public class FlightorooService {
         return TicketMapper.INSTANCE.entityToTicketDto(ticket);
     }
 
-    public List<FlightDto> findAllFlights(int page, int size, String sortField, String sortOrder) {
+    public List<FlightDto> findAllFlights(int page, int size, String sortField, String sortOrder, String query) {
         if (sortField.equals("departure")) {
-            sortField = "departureAirport";
-        } else if (sortField.equals("destination")){
-            sortField = "destinationAirport";
+            sortField = "departureAirport.name";
+        } else if (sortField.equals("destination")) {
+            sortField = "destinationAirport.name";
         }
+
         Sort sort = Sort.by(Sort.Direction.fromString(sortOrder), sortField);
         Pageable pageRequest = PageRequest.of(page, size, sort);
-        Page<Flight> flights = flightRepository.findAll(pageRequest);
+
+        Page<Flight> flights;
+        if (query != null && !query.trim().isEmpty()) {
+            flights = flightRepository.findBySearchQuery(query, pageRequest);
+        } else {
+            flights = flightRepository.findAll(pageRequest);
+        }
+
         return flights.getContent().stream().map(FlightMapper.INSTANCE::entityToFlightDto).toList();
     }
 

@@ -281,4 +281,144 @@
     <changeSet id="11.01.2024 Change ticket column name" author="Andreas Ayrton Luhala">
         <renameColumn tableName="ticket" oldColumnName="flight_instance" newColumnName="flight"/>
     </changeSet>
+    <changeSet id="12.01.2024 Add more data to tables" author="Andreas Ayrton Luhala">
+        <insert tableName="airport">
+            <column name="id" valueNumeric="9"/>
+            <column name="name" value="Los Angeles"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="10"/>
+            <column name="name" value="Singapore"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="11"/>
+            <column name="name" value="Berlin"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="12"/>
+            <column name="name" value="Cape Town"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="13"/>
+            <column name="name" value="Rio de Janeiro"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="14"/>
+            <column name="name" value="Moscow"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="15"/>
+            <column name="name" value="Mumbai"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="16"/>
+            <column name="name" value="Toronto"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="17"/>
+            <column name="name" value="Shanghai"/>
+        </insert>
+        <insert tableName="airport">
+            <column name="id" valueNumeric="18"/>
+            <column name="name" value="Johannesburg"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="14"/>
+            <column name="departure" valueNumeric="9"/>
+            <column name="destination" valueNumeric="10"/>
+            <column name="company" value="Qantas"/>
+            <column name="departuredate" valueDate="2024-11-01"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="15"/>
+            <column name="departure" valueNumeric="11"/>
+            <column name="destination" valueNumeric="12"/>
+            <column name="company" value="Turkish Airlines"/>
+            <column name="departuredate" valueDate="2024-12-10"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="16"/>
+            <column name="departure" valueNumeric="13"/>
+            <column name="destination" valueNumeric="14"/>
+            <column name="company" value="Southwest Airlines"/>
+            <column name="departuredate" valueDate="2025-01-15"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="17"/>
+            <column name="departure" valueNumeric="15"/>
+            <column name="destination" valueNumeric="16"/>
+            <column name="company" value="Cathay Pacific"/>
+            <column name="departuredate" valueDate="2025-02-20"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="18"/>
+            <column name="departure" valueNumeric="17"/>
+            <column name="destination" valueNumeric="18"/>
+            <column name="company" value="American Airlines"/>
+            <column name="departuredate" valueDate="2025-03-30"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="19"/>
+            <column name="departure" valueNumeric="2"/>
+            <column name="destination" valueNumeric="8"/>
+            <column name="company" value="KLM"/>
+            <column name="departuredate" valueDate="2025-04-05"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="20"/>
+            <column name="departure" valueNumeric="4"/>
+            <column name="destination" valueNumeric="9"/>
+            <column name="company" value="Alitalia"/>
+            <column name="departuredate" valueDate="2025-05-10"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="21"/>
+            <column name="departure" valueNumeric="6"/>
+            <column name="destination" valueNumeric="11"/>
+            <column name="company" value="Aeroflot"/>
+            <column name="departuredate" valueDate="2025-06-15"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="22"/>
+            <column name="departure" valueNumeric="8"/>
+            <column name="destination" valueNumeric="12"/>
+            <column name="company" value="United Airlines"/>
+            <column name="departuredate" valueDate="2025-07-20"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="23"/>
+            <column name="departure" valueNumeric="10"/>
+            <column name="destination" valueNumeric="13"/>
+            <column name="company" value="Virgin Atlantic"/>
+            <column name="departuredate" valueDate="2025-08-25"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="24"/>
+            <column name="departure" valueNumeric="12"/>
+            <column name="destination" valueNumeric="14"/>
+            <column name="company" value="Norwegian Air Shuttle"/>
+            <column name="departuredate" valueDate="2025-09-30"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="25"/>
+            <column name="departure" valueNumeric="14"/>
+            <column name="destination" valueNumeric="15"/>
+            <column name="company" value="Air Canada"/>
+            <column name="departuredate" valueDate="2025-10-05"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="26"/>
+            <column name="departure" valueNumeric="16"/>
+            <column name="destination" valueNumeric="17"/>
+            <column name="company" value="ANA (All Nippon Airways)"/>
+            <column name="departuredate" valueDate="2025-11-10"/>
+        </insert>
+        <insert tableName="flight">
+            <column name="id" valueNumeric="27"/>
+            <column name="departure" valueNumeric="18"/>
+            <column name="destination" valueNumeric="1"/>
+            <column name="company" value="Ethiopian Airlines"/>
+            <column name="departuredate" valueDate="2025-12-15"/>
+        </insert>
+    </changeSet>
 </databaseChangeLog>
